@@ -1,10 +1,20 @@
-apiVersion: v1
-kind: Pod
+apiVersion: apps/v1
+kind:  Deployment
 metadata:
-  name: my-redis
+  name: redis-depl
 spec:
-  containers:
-  - name: redis
-    image: redis:latest
-    ports:
-    - containerPort: 6379
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-redis
+  template:
+    metadata:
+      name: my-redis-spec
+      labels:
+        app: my-redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:latest
+        ports:
+        - containerPort: 6379
